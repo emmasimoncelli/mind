@@ -1,0 +1,57 @@
+:root{--prugna:#3E2A3D;--scura:#2E2026;--avorio:#EEE6DA;--carta:#F6F2EC;--oliva:#7D8466;--lavanda:#B4A9B8;--pad:clamp(20px,4vw,64px);--slow:cubic-bezier(.25,.6,.25,1);--acc:cubic-bezier(.33,0,.15,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Raleway',system-ui,sans-serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}i{font-style:italic}h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:300;letter-spacing:-.03em;line-height:1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px dashed currentColor;outline-offset:6px}
+.sm{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.icon{display:inline-block;width:1em;height:1em;flex-shrink:0}.icon svg{width:100%;height:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid currentColor;background:none;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .8s var(--slow)}
+.btn::before{content:'';position:absolute;inset:-1px;z-index:-1;background:var(--bf,var(--prugna));opacity:0;transition:opacity .8s var(--slow)}
+.btn:hover{color:var(--bt,var(--avorio))}.btn:hover::before{opacity:1}
+.scuro .btn{--bf:var(--avorio);--bt:var(--prugna)}
+/* grana: velo fine + sfumatura polverosa */
+.gr{position:relative;isolation:isolate}
+.gr::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--gc,var(--lavanda));-webkit-mask:url(grana-morbida.png) 0 0/128px,var(--gm,radial-gradient(80% 90% at 100% 100%,#000,#0009 35%,transparent));-webkit-mask-composite:source-in;mask:url(grana-morbida.png) 0 0/128px,var(--gm,radial-gradient(80% 90% at 100% 100%,#000,#0009 35%,transparent));mask-composite:intersect}
+.gr::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(grana.png) 0 0/120px;opacity:.11}
+canvas{display:block}
+canvas.st{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.8s var(--slow),transform 1.8s var(--slow)}.rv.on{opacity:1;transform:none}
+/* barra */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:var(--nc);transition:background-color 1.2s,color 1.2s}
+.nav.solid{background:var(--nb);color:var(--nf)}
+.nav svg{width:84px;fill:currentColor;display:block}.nav .r{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}.nav .r a{text-decoration:none}
+.nav .btn{min-height:44px}
+@media (max-width:760px){.nav .r a{display:none}}
+/* respiro */
+.hero{position:relative;overflow:hidden;min-height:100svh}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pb{position:absolute;z-index:3;background:none;border:0;padding:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+.say{display:block;transition:opacity .9s}.hint{display:block;font-size:13px;opacity:.7;min-height:18px;transition:opacity .9s}
+/* trattamenti */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 24px}
+.tab{background:none;border:0;padding:10px 0;font-size:15px;cursor:pointer;opacity:.6;border-bottom:1px solid transparent;transition:opacity .9s,border-color .9s}.tab:hover{opacity:.9}.tab[aria-pressed=true]{opacity:1;font-style:italic;border-color:currentColor}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.5s var(--acc)}
+.det>.d{overflow:hidden;min-height:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+.open>.det{grid-template-rows:1fr}.open>.det>.d{opacity:1;visibility:visible;transition-delay:.35s,0s}
+.out{display:none!important}.in{animation:rin 1.2s var(--slow) both}@keyframes rin{from{opacity:0;transform:translateY(10px)}}
+/* biglietto */
+.flip{border:0;padding:0;background:none;cursor:pointer;text-align:left;perspective:1400px;width:100%;max-width:520px;aspect-ratio:85/55;display:block}
+.flip-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.8s var(--acc)}.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);container-type:inline-size}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.face.back{transform:rotateY(180deg);color:var(--prugna)}.face svg{fill:currentColor}
+.fl-hint{display:block;font-size:13px;opacity:.7;margin-top:14px}
+/* finestra */
+.dialog{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(46,32,38,.55)}.dialog.on{display:flex}
+.sheet{background:var(--avorio);color:var(--prugna);width:min(100%,540px);border-radius:6px 6px 0 0;padding:30px var(--pad) 34px;max-height:92vh;overflow:auto;animation:rin .8s var(--slow)}
+@media (min-width:700px){.dialog{align-items:center}.sheet{border-radius:6px;padding:40px}}
+.sheet h3{font-size:36px}.sheet label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px}
+.sheet select,.sheet input{width:100%;min-height:48px;border:0;border-bottom:1px solid rgba(62,42,61,.4);border-radius:0;background:none;font:inherit;font-size:16px;color:var(--prugna);padding:0 2px}
+.sheet .x{float:right;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.sheet .send{margin-top:26px;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--prugna);color:var(--avorio);font-weight:500;cursor:pointer}
+/* barra di confronto (solo prova) */
+.vs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;padding:4px;border-radius:999px;background:var(--avorio);color:var(--prugna);box-shadow:0 10px 30px -10px rgba(46,32,38,.6)}
+.vs a{font-size:13px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;white-space:nowrap;display:flex;align-items:center}.vs a[aria-current]{background:var(--prugna);color:var(--avorio)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
