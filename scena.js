@@ -25,7 +25,7 @@ function scena(o) {
     'precision highp float;attribute vec2 p;attribute vec4 r;attribute float n;uniform vec2 V,Mp;uniform vec3 F;uniform vec2 Z;uniform float s,t,d,G,S,A,hf,tel,modo;varying float a;varying float lu;' +
     'void main(){' +
     // testata, identica a prima
-    'float e=(1.-s)*(1.-smoothstep(0.,.18,G));float far=r.x*r.x*r.x;float an=6.2832*r.y;float low=.3+1.5*smoothstep(.15,.95,p.y+p.x*.25);vec2 q=p;vec2 dr=vec2(cos(an),sin(an))*(.004+far*.5)+vec2(.12,.2)*far;q+=dr*low*(.1+.9*e);q+=vec2(sin(p.y*7.+t*.35+r.z*6.28),cos(p.x*7.+t*.3+r.w*6.28))*.012*(.15+e)*low;' +
+    'float e=(1.-s)*(1.-smoothstep(0.,.18,G));float far=r.x*r.x*r.x;float an=6.2832*r.y;float low=.3+1.5*smoothstep(.15,.95,p.y+p.x*.25);vec2 q=p;vec2 dr=vec2(cos(an),sin(an))*(.004+far*.5)+vec2(.12,.2)*far;q+=dr*low*(.1+.9*e)*.55;q+=vec2(sin(p.y*7.+t*.35+r.z*6.28),cos(p.x*7.+t*.3+r.w*6.28))*.012*(.15+e)*low;' +
     'float ax=abs(p.x-.469);float k=0.;float ps=d*(.9+.8*r.w);float vis=step(n,hf);' +
     // 1 · l'abbraccio si chiude: la figura cresce, le braccia si alzano e si aprono oltre i bordi
     'if(modo<1.5){float D=G;float arm=smoothstep(.1,.38,ax)*(1.-smoothstep(.5,.72,p.y));vec2 c=vec2(.469,.36);vec2 o=(q-c)*(1.+D*.9);o.x*=1.+arm*D*1.9;o.y-=arm*D*(ax*.8+.04);q=c+o+Z*D;ps*=1.+D*.7;k=clamp(S*1.7-r.x*.7,0.,1.);}' +
@@ -59,7 +59,7 @@ function scena(o) {
 
   function quadro(s, t) {
     var dt = Math.min(.05, Math.max(0, t - last)); last = t; leggi(); if (!M.RM) qs += (q - qs) * Math.min(1, dt * 5.5); if (Math.abs(q - qs) < .0004) qs = q; testi(); if (!W) return; act += (actT - act) * Math.min(1, dt * 2);
-    var G = sm(.04, .44, qs), S = Math.min(1, Math.max(0, (qs - .42) / .38)), z = 1 + .03 * s, h = f.h * z, b = buio();
+    var G = sm(.04, .44, qs), S = Math.min(1, Math.max(0, (qs - .42) / .38)), z = 1 + .1 * s, h = f.h * z, b = buio();
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(P1); gl.bindBuffer(gl.ARRAY_BUFFER, b1);
     [[ap, 2, 0], [ar, 4, 8], [an, 1, 24]].forEach(function (k) { gl.enableVertexAttribArray(k[0]); gl.vertexAttribPointer(k[0], k[1], gl.FLOAT, false, 28, k[2]) });
     gl.uniform2f(U.V, W, H); gl.uniform2f(U.Mp, mp[0], mp[1]); gl.uniform3f(U.F, f.x - (h - f.h) * .47, f.y - (h - f.h) * .5, h); gl.uniform2f(U.Z, (W / 2 - (f.x + .469 * h)) / h, (H * .42 - (f.y + .36 * h)) / h);
