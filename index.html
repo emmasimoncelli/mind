@@ -9,8 +9,8 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 .hero{background:var(--avorio);--gm:radial-gradient(70% 80% at 100% 100%,#000,#0008 40%,transparent);--fs:min(9.4vw,21svh)}
 .hero .bl{position:absolute;left:var(--pad);bottom:clamp(36px,6svh,64px);bottom:calc(100lvh - 100svh + clamp(36px,6svh,64px));z-index:2;pointer-events:none}
 .hero h1{line-height:1}
-.hero h1 span{display:block;font-size:calc(var(--fs)*.56);font-weight:200;letter-spacing:-.035em;line-height:1;margin-bottom:calc(var(--fs)*.04);position:relative;z-index:1}
-.hero h1 i{display:block;font-size:var(--fs);line-height:.9;letter-spacing:-.045em}
+.hero h1 span{display:block;font-size:calc(var(--fs)*.37);font-weight:200;letter-spacing:-.035em;line-height:1;margin-bottom:calc(var(--fs)*.04);position:relative;z-index:1}
+.hero h1 i{display:block;font-size:calc(var(--fs)*1.3);line-height:.9;letter-spacing:-.045em}
 .hero .sub{width:calc(var(--fs)*1.02);min-width:250px;font-size:15px;line-height:1.6;margin-top:calc(var(--fs)*.1)}
 .hero .br{position:absolute;z-index:2;text-align:center;transform:translateX(-50%);width:300px;pointer-events:none}
 .hero .br .hint{margin-top:8px}
@@ -67,7 +67,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .fo .cp{display:block;margin-top:.3em;font-size:.86em;opacity:.7}
 
 @media (max-width:860px){
-.hero{--fs:13.2vw}.hero .bl{right:var(--pad);bottom:clamp(28px,5svh,48px);bottom:calc(100lvh - 100svh + clamp(28px,5svh,48px));top:auto}
+.hero{--fs:13.2vw}.hero h1 span{font-size:calc(var(--fs)*.48)}.hero h1 i{font-size:calc(var(--fs)*1.7)}.hero .bl{right:var(--pad);bottom:clamp(28px,5svh,48px);bottom:calc(100lvh - 100svh + clamp(28px,5svh,48px));top:auto}
 .hero .dt h2{font-size:13.2vw}.hero .dt{right:var(--pad)}
 .ls{grid-template-columns:1fr}.fo{height:auto;padding-bottom:calc((100vw - 2*var(--pad))*.426*.9)}.fo .g{grid-template-columns:1fr 1fr;gap:26px 20px;padding-top:44px}.fo .g .btn{grid-column:1/-1}
 .mem{min-height:620px}.mem .ph{width:100%;height:62%;bottom:auto}.mem .in2{justify-content:flex-end;gap:26px}
