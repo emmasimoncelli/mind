@@ -4,7 +4,7 @@ function scritturaAMano(cv, font, inchiostro) {
   var DPR = Math.min(2, devicePixelRatio || 1), x = cv.getContext('2d'), anim = 0;
   function scheletro(nome, W, H, fs) {
     var c = document.createElement('canvas'); c.width = W; c.height = H; var o = c.getContext('2d', { willReadFrequently: true });
-    o.font = fs + 'px ' + font; o.textBaseline = 'alphabetic'; o.fillText(nome, fs * .08, H * .72);
+    o.font = fs + 'px ' + font; o.textBaseline = 'alphabetic'; o.fillText(nome, fs * .08, H * (+cv.dataset.b || .72));
     var d = o.getImageData(0, 0, W, H).data, B = new Uint8Array(W * H), i, k;
     for (i = 0; i < W * H; i++) B[i] = d[i * 4 + 3] > 90 ? 1 : 0;
     // assottigliamento (Zhang-Suen): resta la linea centrale dei tratti
@@ -50,7 +50,7 @@ function scritturaAMano(cv, font, inchiostro) {
     cancelAnimationFrame(anim);
     var W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = W * DPR; cv.height = H * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
     if (!nome) return;
-    var fs = H * .74, S = 2, pts;
+    var fs = H * (+cv.dataset.f || .74), S = 2, pts;
     var mis = document.createElement('canvas').getContext('2d'); mis.font = fs + 'px ' + font; var w = mis.measureText(nome).width; if (w > W * .9) fs *= W * .9 / w;
     pts = scheletro(nome, Math.round(W * S), Math.round(H * S), fs * S);
     var r = fs * .026, tot = pts.length, dur = Math.min(2.8, .7 + nome.length * .17) * 1000, t0 = performance.now(), fatti = 0, sd = 3;
