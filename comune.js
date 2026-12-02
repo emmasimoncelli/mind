@@ -27,13 +27,15 @@ var ready=fetch('icons.json').then(function(r){return r.json()}).then(function(j
 function icons(r){if(ICO)$$('[data-icon]',r).forEach(function(e){var o=ICO[e.dataset.icon];if(o&&!e.firstChild)e.innerHTML='<svg viewBox="'+o.v+'" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+o.d+'"/></svg>'})}
 var sd=11;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
 function gs(){return (rnd()+rnd()+rnd()-1.5)*.9}
+/* un pallino: pixel coperti dal cerchio, con il bordo morbido */
+function disco(c){var r=c*.42,m=(c-1)/2,o=[];for(var j=0;j<c;j++)for(var i=0;i<c;i++){var a=Math.max(0,Math.min(1,r+.5-Math.hypot(i-m,j-m)));if(a>0)o.push(i,j,Math.round(a*255))}return o}
 /* grana: disegna un tracciato che si dissolve in polvere */
 function stipple(cv,o){function draw(){var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;sd=11;var w=cv.width=Math.round(W*DPR),h=cv.height=Math.round(H*DPR),p=o.place(W,H),k=p.s*DPR;
  var of=document.createElement('canvas');of.width=w;of.height=h;var c=of.getContext('2d',{willReadFrequently:true});c.translate(p.x*DPR,p.y*DPR);if(p.r)c.rotate(p.r);c.scale(p.sx?p.sx*DPR:k,p.sy?p.sy*DPR:k);c.translate(-o.vb[0],-o.vb[1]);c.fill(new Path2D(o.d),'evenodd');
- var a=c.getImageData(0,0,w,h).data,x=cv.getContext('2d'),im=x.createImageData(w,h),b=im.data,col=o.c,dot=Math.max(1,Math.round(DPR*(o.dot||.75))),vx=o.dir?o.dir[0]:.4,vy=o.dir?o.dir[1]:.9,fw=o.vb[2]*(p.sx?p.sx*DPR:k),fh=o.vb[3]*(p.sy?p.sy*DPR:k),st=o.start||.1,sp=(o.spread||.06)*Math.max(fw,fh);
+ var a=c.getImageData(0,0,w,h).data,x=cv.getContext('2d'),im=x.createImageData(w,h),b=im.data,col=o.c,dot=Math.max(3,Math.round(DPR*(o.dot||.75)*2.3)),DK=disco(dot),vx=o.dir?o.dir[0]:.4,vy=o.dir?o.dir[1]:.9,fw=o.vb[2]*(p.sx?p.sx*DPR:k),fh=o.vb[3]*(p.sy?p.sy*DPR:k),st=o.start||.1,sp=(o.spread||.06)*Math.max(fw,fh);
  for(var y=0;y<h;y+=dot)for(var X=0;X<w;X+=dot){var u=(X-p.x*DPR)/fw,v=(y-p.y*DPR)/fh,t=(u*vx+v*vy-st)/(vx+vy-st);t=t<0?0:t>1?1:t;if(rnd()>.94-(o.fade===undefined?.78:o.fade)*t)continue;
   var g=sp*t*t+dot*.6,sx=Math.round(X+gs()*g),sy=Math.round(y+gs()*g);if(sx<0||sy<0||sx>=w||sy>=h||a[(sy*w+sx)*4+3]<128)continue;
-  for(var j=0;j<dot&&y+j<h;j++)for(var i=0;i<dot&&X+i<w;i++){var q=((y+j)*w+X+i)*4;b[q]=col[0];b[q+1]=col[1];b[q+2]=col[2];b[q+3]=255}}
+  var jx=Math.round((rnd()-.5)*dot*.9),jy=Math.round((rnd()-.5)*dot*.9);for(var z=0;z<DK.length;z+=3){var yy=y+jy+DK[z+1],xx=X+jx+DK[z];if(yy<0||xx<0)continue;if(yy>=h||xx>=w)continue;var q=(yy*w+xx)*4;b[q]=col[0];b[q+1]=col[1];b[q+2]=col[2];b[q+3]=Math.max(b[q+3],DK[z+2])}}
  x.putImageData(im,0,0)}
  var to;new ResizeObserver(function(){clearTimeout(to);to=setTimeout(draw,cv.width===300?0:160)}).observe(cv)}
 var C={prugna:[62,42,61],scura:[46,32,38],avorio:[238,230,218],carta:[246,242,236],oliva:[125,132,102],lavanda:[180,169,184]};

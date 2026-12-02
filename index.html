@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mind — Centro estetico e olistico</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap"><link rel="stylesheet" href="comune.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap"><link rel="stylesheet" href="comune.css">
 <style>
 body{background:var(--carta);color:var(--prugna);--nc:var(--prugna);--nb:var(--carta);--nf:var(--prugna)}
 h1,h2,h3{font-weight:200;letter-spacing:-.045em}
@@ -9,7 +9,7 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 .hero{background:var(--avorio);--gm:radial-gradient(70% 80% at 100% 100%,#000,#0008 40%,transparent);--fs:min(21vw,42svh)}
 .hero .bl{position:absolute;left:var(--pad);bottom:clamp(36px,6svh,64px);z-index:2;pointer-events:none}
 .hero h1{line-height:1}
-.hero h1 span{display:block;font-size:clamp(26px,2.9vw,48px);font-weight:300;letter-spacing:-.02em;margin-bottom:calc(var(--fs)*.04)}
+.hero h1 span{display:block;font-size:clamp(26px,2.9vw,48px);font-weight:300;letter-spacing:-.02em;margin-bottom:calc(var(--fs)*-.07);position:relative;z-index:1}
 .hero h1 i{display:block;font-size:var(--fs);line-height:.82;letter-spacing:-.06em;margin-left:-.035em}
 .hero .sub{width:calc(var(--fs)*1.02);min-width:250px;font-size:15px;line-height:1.6;margin-top:calc(var(--fs)*.1)}
 .hero .br{position:absolute;z-index:2;text-align:center;transform:translateX(-50%);width:300px;pointer-events:none}
@@ -18,18 +18,12 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 /* la scena: la testata resta ferma mentre scorri, poi si entra nell'abbraccio */
 .scena{position:relative;height:330svh;background:var(--scura)}
 .scena .hero{position:sticky;top:0;height:100svh;min-height:0}
-.hero .dt{position:absolute;z-index:3;left:var(--pad);top:clamp(110px,17svh,190px);color:var(--avorio);opacity:0;visibility:hidden;pointer-events:none}
+.hero .dt{position:absolute;z-index:3;left:var(--pad);top:clamp(100px,15svh,170px);pointer-events:none}.hero .dt>*{opacity:0;visibility:hidden}
 .hero .dt h2{font-size:min(9.4vw,21svh);line-height:.9}
-.hero .dt p{font-size:17px;line-height:1.65;max-width:400px;margin-top:clamp(18px,3svh,34px)}
+.hero .dt .mid{font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:430px;margin-bottom:clamp(18px,3.4svh,40px)}.hero .dt h2{color:var(--avorio)}
 .hero.buio{background:var(--scura)}
 body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .btn{--bf:var(--avorio);--bt:var(--prugna)}
 .scrivi{display:block}
-
-/* memoria */
-.mem{background:var(--avorio);color:var(--prugna);--gc:var(--oliva);--gm:radial-gradient(60% 100% at 0% 100%,#000,#0006 40%,transparent);min-height:clamp(480px,46vw,800px);overflow:hidden}
-.mem .ph{position:absolute;right:0;top:0;bottom:0;width:40%}.mem .ph canvas{position:absolute;inset:0;width:100%;height:100%}
-.mem .in2{position:relative;z-index:1;padding:clamp(60px,7vw,110px) var(--pad);min-height:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
-.mem h2{font-size:clamp(56px,10vw,190px);line-height:.88}.mem p{font-size:16px;line-height:1.65;max-width:360px}
 
 /* trattamenti */
 .tr{padding:clamp(70px,9vw,140px) var(--pad)}
@@ -46,7 +40,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .gi{background:var(--lavanda);--gc:var(--avorio);--gm:radial-gradient(75% 90% at 78% 50%,#000,#0007 45%,transparent);padding:clamp(80px,10vw,160px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:center;overflow:hidden}
 .gi h2{font-size:clamp(50px,6.6vw,118px);line-height:.92}
 .gi p{font-size:16px;line-height:1.65;max-width:380px;margin-top:28px}
-.gi label{display:block;margin-top:34px;max-width:380px}
+.gi label{display:block;margin-top:40px;max-width:380px}
 .gi input{display:block;width:100%;min-height:52px;margin-top:4px;background:none;border:0;border-bottom:1px solid var(--prugna);border-radius:0;font:inherit;font-size:clamp(22px,2vw,30px);font-weight:300;font-style:italic;letter-spacing:-.02em;color:var(--prugna);padding:0}
 .gi input::placeholder{color:var(--prugna);opacity:.6}.gi input:focus{outline:0;border-bottom-width:2px}
 .gi .btn{margin-top:30px}
@@ -54,16 +48,18 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .tw>canvas{position:absolute;inset:-14% -10% -22%;width:120%;height:136%;pointer-events:none}
 .bu{position:relative;width:100%;aspect-ratio:3/2;background:var(--avorio);color:var(--prugna);transform:rotate(-3deg);overflow:hidden;padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;transition:transform 1.6s var(--slow)}
 .bu>span{position:relative;z-index:1}.bu .t{font-size:6.8cqw;font-weight:200;letter-spacing:-.03em;line-height:1}
+.bu .riga{display:flex;align-items:flex-end;gap:2.2cqw;font-size:clamp(12px,2.1cqw,15px);font-weight:500;margin-top:-3cqw;width:var(--rw,60%)}.bu .linea{flex:1;position:relative;height:8cqw;border-bottom:1px solid rgba(62,42,61,.45)}
+.bu .linea canvas{position:absolute;left:-1cqw;bottom:-4.6cqw;width:calc(100% + 14cqw);height:17cqw;transform:rotate(-2deg);transform-origin:0 70%;pointer-events:none}
 .bu .f{font-size:clamp(12px,2.1cqw,15px);font-weight:500}.bu .f em{display:block;font-style:italic;font-weight:300;font-size:clamp(18px,3.9cqw,30px);letter-spacing:-.02em;margin-bottom:6px;min-height:1.25em;max-width:13ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* footer */
-.fo{background:var(--scura);color:var(--avorio);padding:clamp(60px,6vw,100px) var(--pad) 30px;--gc:var(--oliva);--gm:radial-gradient(60% 80% at 100% 100%,#000,transparent)}
+.fo{background:var(--scura);color:var(--avorio);padding:clamp(30px,3vw,50px) var(--pad) 0;overflow:hidden;--gc:var(--oliva);--gm:radial-gradient(60% 80% at 100% 100%,#000,transparent)}
 .fo .g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:36px 60px;font-size:15px;line-height:1.75}.fo .sm{display:block;margin-bottom:8px;opacity:.75}
-.sig{position:relative;height:calc((100vw - 2*var(--pad))*.426);margin-top:clamp(40px,4vw,70px)}
-.end{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;font-size:13px;opacity:.75;padding:14px 0 50px}
+.sig{position:relative;height:calc((100vw - 2*var(--pad))*.426*.76);margin-top:clamp(-40px,-2vw,-8px);overflow:hidden}.sig canvas.st{height:calc(100% / .76)}
+.end{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;font-size:13px;opacity:.75;margin-top:clamp(18px,2vw,28px);position:relative;z-index:1}
 
 @media (max-width:860px){
-.hero{--fs:30vw}.hero .bl{right:var(--pad);bottom:96px}.hero .sub{width:auto;margin-top:calc(var(--fs)*.2)}
+.hero{--fs:30vw}.hero .bl{right:var(--pad);bottom:96px}
 .hero .dt h2{font-size:13.2vw}.hero .dt{right:var(--pad)}
 .ls{grid-template-columns:1fr}
 .mem{min-height:620px}.mem .ph{width:100%;height:62%;bottom:auto}.mem .in2{justify-content:flex-end;gap:26px}
@@ -71,27 +67,25 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 </style></head><body>
 <main id="top">
 <section class="scena" id="scena"><div class="hero gr" id="palco"><canvas id="cv"></canvas>
-<div class="bl"><h1><span>Prima di tutto,</span><i>respira</i></h1><p class="sub">Mind è un centro estetico e olistico. Massaggi, trattamenti olistici ed estetica, un’ora solo per te.</p></div>
+<div class="bl"><h1><span>Prima di tutto,</span><i>respira</i></h1></div>
 <button class="pb" id="pb" type="button" aria-label="Tieni premuto per inspirare, lascia per espirare"></button>
 <div class="br" id="br"><span class="say sm" id="say">inspira</span><span class="hint" id="hint">tieni premuto il simbolo e respira con lui</span></div>
-<div class="dt" id="centro"><h2>abbraccia<br><i>il tuo equilibrio</i></h2><p>In una stanza calda, una persona alla volta. Qualche minuto per parlare prima, nessuna fretta alla fine.</p></div></div></section>
-
-<section class="mem gr"><div class="ph"><canvas id="sp" role="img" aria-label="Mani che massaggiano una spalla"></canvas></div><div class="in2"><h2 class="rv">il corpo<br>ha <i>memoria</i></h2><p class="rv">Ricorda le corse e i pesi portati. Lo ascoltiamo con le mani, finché non torna a lasciare andare.</p></div></section>
+<div class="dt" id="centro"><p class="mid">Mind è un centro estetico e olistico. Massaggi, trattamenti olistici ed estetica, un’ora solo per te.</p><h2>abbraccia<br><i>il tuo equilibrio</i></h2></div></div></section>
 
 <section class="tr" id="trattamenti"><div class="hd"><h2>Scegli <i>il tuo trattamento</i></h2><div class="tabs" id="tabs"></div></div><div class="ls" id="ls"></div></section>
 
 <section class="gi gr" id="regali">
-<div><h2>Regala<br><i>un respiro</i></h2><p>Su carta cotone, con il pittogramma inciso a secco. Vale per qualsiasi trattamento, da €&nbsp;40.</p>
+<div><h2>Regala<br><i>un respiro</i></h2>
 <label class="sm" for="gN">Per chi è<input id="gN" maxlength="18" autocomplete="off" placeholder="scrivi un nome"></label>
 <button class="btn" type="button" data-book="Buono regalo">Richiedilo</button></div>
-<div class="tw" id="tw"><canvas id="ch"></canvas><div class="bu" id="bu"><canvas class="st" id="cb"></canvas><span class="sm">buono regalo</span><span class="t">un momento<br><i>solo per te</i></span><span class="f"><em id="gO" aria-live="polite"></em>valido dodici mesi</span></div></div>
+<div class="tw" id="tw"><canvas id="ch"></canvas><div class="bu" id="bu"><canvas class="st" id="cb"></canvas><span class="sm">buono regalo</span><span class="t"><span class="um">un momento</span><br><i>solo per te</i></span><span class="riga" id="riga">per<span class="linea"><canvas id="gO" role="img" aria-label=""></canvas></span></span><span class="f">valido dodici mesi</span></div></div>
 </section>
 </main>
 
 <footer class="fo gr scuro" id="contatti"><div class="g"><div><span class="sm">Contatti</span>telefono: 333 444 5566<br>mail: info@mind.it<br>instagram: mind.centro</div><div><span class="sm">Orari</span>lun – ven 9:00 – 19:30<br>sabato 9:00 – 13:00<br>su appuntamento</div><button class="btn" type="button" data-book>Prenota</button></div>
-<div class="sig"><canvas class="st" id="cs"></canvas></div><div class="end"><span>© 2026 Mind · centro estetico e olistico</span></div></footer>
+<div class="end"><span>© 2026 Mind · centro estetico e olistico</span></div><div class="sig"><canvas class="st" id="cs"></canvas></div></footer>
 
-<script src="comune.js"></script><script src="scena.js"></script><script>
+<script src="comune.js"></script><script src="scena.js"></script><script src="scrittura.js"></script><script>
 /* trattamenti */
 var ls=M.$('#ls');M.T.forEach(function(t){var r=document.createElement('div');r.className='it gr';r.dataset.c=t[0];r.innerHTML='<button type="button" aria-expanded="false"><span class="nm">'+t[1]+'</span><span class="m">'+t[3]+' min &nbsp; € '+t[4]+'</span></button><div class="det"><div class="d"><div><span class="icon" data-icon="'+t[2]+'"></span><p>'+t[5]+'<br><b>Ideale per</b> '+t[6]+'</p><button class="btn" type="button" data-book="'+t[1]+'">Prenota</button></div></div></div>';ls.appendChild(r);M.acc(r)});
 M.tabs(M.$('#tabs'),function(k){M.$$('.it').forEach(function(r){r.classList.toggle('out',!!k&&r.dataset.c!==k);r.classList.remove('in');void r.offsetWidth;r.classList.add('in')})});
@@ -99,18 +93,19 @@ M.chrome('');
 /* testata */
 function fig(W,H){if(W<860){var h=Math.min(H*.37,W*.8);return{x:(W-h*.9384)/2,y:H*.11,h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
 function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=f.y+f.h*(h.clientWidth<860?1.07:1.12)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
-scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
-/* foto della spalla che nasce dalla grana */
-(function(){var cv=M.$('#sp'),im=new Image(),to;function draw(){var W=cv.clientWidth,H=cv.clientHeight;if(!W||!im.naturalWidth)return;var d=Math.min(2,devicePixelRatio||1),w=cv.width=Math.round(W*d),h=cv.height=Math.round(H*d),x=cv.getContext('2d'),s=Math.max(w/im.width,h/im.height),tel=innerWidth<861;x.drawImage(im,(w-im.width*s)/2,(h-im.height*s)*.62,im.width*s,im.height*s);
- var a=x.getImageData(0,0,w,h),b=a.data,n=new Uint8ClampedArray(b),sd=9,dot=Math.max(1,Math.round(d*.75));function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}b.fill(0);
- for(var Y=0;Y<h;Y+=dot)for(var X=0;X<w;X+=dot){var t=tel?(h-Y)/(h*.5):X/(w*.42);t=t>1?1:t;t=t*t*(3-2*t);if(rnd()>t)continue;var g=(1-t)*24*d,sx=Math.round(X+(rnd()-.5)*g),sy=Math.round(Y+(rnd()-.5)*g);if(sx<0||sy<0||sx>=w||sy>=h)continue;var p=(sy*w+sx)*4;for(var j=0;j<dot&&Y+j<h;j++)for(var i=0;i<dot&&X+i<w;i++){var q=((Y+j)*w+X+i)*4;b[q]=n[p];b[q+1]=n[p+1];b[q+2]=n[p+2];b[q+3]=255}}
- x.putImageData(a,0,0)}im.onload=draw;im.src='foto/spalla.jpg';new ResizeObserver(function(){clearTimeout(to);to=setTimeout(draw,160)}).observe(cv)})();
+scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt h2'),mid:M.$('.dt .mid'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
 /* buono */
 M.stipple(M.$('#cb'),{d:M.PK,vb:[0,0,107.65,114.72],c:M.C.prugna,start:.02,fade:.97,place:function(W,H){return{x:W*.4525,y:H*.067,s:W*.65/107.65}}});
 /* ombra in grana al posto dell'ombra sfumata */
 M.stipple(M.$('#ch'),{d:'M0,0L300,-16L311,184L11,200Z',vb:[0,-16,311,216],c:M.C.prugna,dir:[0,1],start:0,fade:.72,spread:.1,place:function(W,H){var s=W/1.2/311;return{x:W*.1,y:H*.19,s:s}}});
-var gN=M.$('#gN'),gO=M.$('#gO');gN.addEventListener('input',function(){gO.textContent=gN.value.trim()?'per '+gN.value.trim():''});
+/* il nome si scrive a mano, come con la stilografica, quando smetti di digitare */
+var gN=M.$('#gN'),gO=M.$('#gO'),gt,scrivi=scritturaAMano(gO,'"La Belle Aurore", cursive');
+function nome(){var v=gN.value.trim();gO.setAttribute('aria-label',v?'per '+v:'');scrivi(v)}
+gN.addEventListener('input',function(){clearTimeout(gt);gt=setTimeout(nome,M.RM?0:600)});
+/* la riga finisce dove finisce "momento" */
+function riga(){var bu=M.$('#bu'),um=M.$('#bu .um'),rg=M.$('#riga');rg.style.setProperty('--rw',(um.offsetLeft+um.offsetWidth-rg.offsetLeft)+'px')}riga();new ResizeObserver(function(){riga();if(gN.value.trim())nome()}).observe(M.$('#bu'));document.fonts.ready.then(riga);document.fonts.load('40px "La Belle Aurore"');
+
 if(!M.RM&&matchMedia('(hover:hover)').matches){var tw=M.$('#tw'),bu=M.$('#bu');tw.addEventListener('pointermove',function(e){var r=tw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bu.style.transform='rotate(-3deg) rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'});tw.addEventListener('pointerleave',function(){bu.style.transform=''})}
 /* footer */
-M.stipple(M.$('#cs'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.lavanda,dir:[.1,1],start:.15,fade:.7,spread:.05,place:function(W,H){return{x:0,y:0,s:W/354.5}}});
+M.stipple(M.$('#cs'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.lavanda,dir:[.1,1],start:.15,fade:.55,spread:.03,place:function(W,H){return{x:0,y:0,s:W/354.5}}});
 </script></body></html>
