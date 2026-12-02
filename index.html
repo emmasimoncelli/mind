@@ -99,7 +99,7 @@ M.chrome('');
 /* testata */
 function fig(W,H){if(W<860){var h=Math.min(H*.37,W*.8);return{x:(W-h*.9384)/2,y:H*.11,h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
 function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=f.y+f.h*(h.clientWidth<860?1.07:1.12)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
-scena({box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
+scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
 /* foto della spalla che nasce dalla grana */
 (function(){var cv=M.$('#sp'),im=new Image(),to;function draw(){var W=cv.clientWidth,H=cv.clientHeight;if(!W||!im.naturalWidth)return;var d=Math.min(2,devicePixelRatio||1),w=cv.width=Math.round(W*d),h=cv.height=Math.round(H*d),x=cv.getContext('2d'),s=Math.max(w/im.width,h/im.height),tel=innerWidth<861;x.drawImage(im,(w-im.width*s)/2,(h-im.height*s)*.62,im.width*s,im.height*s);
  var a=x.getImageData(0,0,w,h),b=a.data,n=new Uint8ClampedArray(b),sd=9,dot=Math.max(1,Math.round(d*.75));function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}b.fill(0);
