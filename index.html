@@ -6,8 +6,8 @@ body{background:var(--carta);color:var(--prugna);--nc:var(--prugna);--nb:var(--c
 h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 
 /* testata: un solo blocco di testo, allineato a sinistra; la voce del respiro sta sotto il simbolo */
-.hero{background:var(--avorio);--gm:radial-gradient(70% 80% at 100% 100%,#000,#0008 40%,transparent);--fs:min(14vw,28svh)}
-.hero .bl{position:absolute;left:var(--pad);bottom:clamp(36px,6svh,64px);z-index:2;pointer-events:none}
+.hero{background:var(--avorio);--gm:radial-gradient(70% 80% at 100% 100%,#000,#0008 40%,transparent);--fs:min(11.5vw,23svh)}
+.hero .bl{position:absolute;left:var(--pad);bottom:clamp(36px,6svh,64px);bottom:calc(100lvh - 100svh + clamp(36px,6svh,64px));z-index:2;pointer-events:none}
 .hero h1{line-height:1}
 .hero h1 span{display:block;font-size:clamp(26px,2.9vw,48px);font-weight:300;letter-spacing:-.02em;margin-bottom:calc(var(--fs)*-.07);position:relative;z-index:1}
 .hero h1 i{display:block;font-size:var(--fs);line-height:.82;letter-spacing:-.06em;margin-left:-.035em}
@@ -18,7 +18,7 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 .hero .br{display:none}
 /* la scena: la testata resta ferma mentre scorri, poi si entra nell'abbraccio */
 .scena{position:relative;height:330svh;background:var(--scura)}
-.scena .hero{position:sticky;top:0;height:100svh;min-height:0}
+.scena .hero{position:sticky;top:0;height:100svh;height:100lvh;min-height:0}
 .hero .dt{position:absolute;z-index:3;left:var(--pad);top:clamp(100px,15svh,170px);pointer-events:none}.hero .dt>*{opacity:0;visibility:hidden}
 .hero .dt h2{font-size:min(9.4vw,21svh);line-height:.9}
 .hero .dt .mid{font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:430px;margin-top:clamp(18px,3.4svh,40px)}.hero .dt h2{color:var(--avorio)}
@@ -67,7 +67,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .fo .cp{display:block;margin-top:.3em;font-size:.86em;opacity:.7}
 
 @media (max-width:860px){
-.hero{--fs:min(28vw,15svh)}.hero .bl{right:var(--pad);bottom:clamp(28px,5svh,48px);top:auto}
+.hero{--fs:min(23vw,12.5svh)}.hero .bl{right:var(--pad);bottom:clamp(28px,5svh,48px);bottom:calc(100lvh - 100svh + clamp(28px,5svh,48px));top:auto}
 .hero .dt h2{font-size:13.2vw}.hero .dt{right:var(--pad)}
 .ls{grid-template-columns:1fr}.fo{height:auto;padding-bottom:calc((100vw - 2*var(--pad))*.426*.9)}.fo .g{grid-template-columns:1fr 1fr;gap:26px 20px;padding-top:44px}.fo .g .btn{grid-column:1/-1}
 .mem{min-height:620px}.mem .ph{width:100%;height:62%;bottom:auto}.mem .in2{justify-content:flex-end;gap:26px}
@@ -97,7 +97,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 listinoSfondo(M.$('.l1'));
 M.chrome('');
 /* testata */
-function fig(W,H){if(W<860){var bl=M.$('.hero .bl'),top=92,lib=H-top-(bl?bl.offsetHeight:180)-Math.max(28,H*.05)-28,h=Math.max(160,Math.min(W*1.05,lib));return{x:W-h*.9384*.84,y:top,h:h}}var h2=Math.min(H*1.02,W*.62);return{x:W*.7-h2*.47,y:Math.max(118,H*.15),h:h2}}
+function fig(W,H){if(W<860){var bl=M.$('.hero .bl'),top=92,lib=(bl?bl.offsetTop:H-200)-top-28,h=Math.max(160,Math.min(W*1.25,lib));return{x:W-h*.9384*.84,y:top,h:h}}var h2=Math.min(H*1.02,W*.62);return{x:W*.7-h2*.47,y:Math.max(118,H*.15),h:h2}}
 function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=Math.min(h.clientHeight-70,f.y+f.h*(h.clientWidth<860?1.04:1.12))+'px';if(h.clientWidth<860)b.style.left=Math.min(h.clientWidth-150,f.x+f.h*.47)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
 scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt h2'),mid:M.$('.dt .mid'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
 /* buono */
