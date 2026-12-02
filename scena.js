@@ -22,11 +22,11 @@ function scena(o) {
   }
   function prog(v, fr) { var p = gl.createProgram();[[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, fr]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s) }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); return p }
   var P1 = prog(
-    'precision highp float;attribute vec2 p;attribute vec4 r;attribute float n;uniform vec2 V,Mp;uniform vec3 F;uniform vec2 Z;uniform float s,t,d,G,S,A,hf,tel,modo;varying float a;varying float lu;' +
-    'void main(){' +
+    'precision highp float;attribute vec2 p;attribute vec4 r;attribute float n;uniform vec2 V,Mp;uniform vec3 F;uniform vec2 Z;uniform float s,t,d,G,S,A,hf,tel,modo;varying float a;varying float lu;varying float gv;' +
+    'void main(){gv=step(.8,fract(r.w*17.31+r.z*3.7));' +
     // testata, identica a prima
     'float e=(1.-s)*(1.-smoothstep(0.,.18,G));float far=r.x*r.x*r.x;float an=6.2832*r.y;float low=.3+1.5*smoothstep(.15,.95,p.y+p.x*.25);vec2 q=p;vec2 dr=vec2(cos(an),sin(an))*(.004+far*.5)+vec2(.12,.2)*far;q+=dr*low*(.1+.9*e)*.55;q+=vec2(sin(p.y*7.+t*.35+r.z*6.28),cos(p.x*7.+t*.3+r.w*6.28))*.012*(.15+e)*low;' +
-    'float ax=abs(p.x-.469);float k=0.;float ps=d*(.9+.8*r.w);float vis=step(n,hf);' +
+    'float ax=abs(p.x-.469);float k=0.;float ps=d*(.9+.8*r.w)*(1.+.5*gv);float vis=step(n,hf);' +
     // 1 · l'abbraccio si chiude: la figura cresce, le braccia si alzano e si aprono oltre i bordi
     'if(modo<1.5){float D=G;float arm=smoothstep(.1,.38,ax)*(1.-smoothstep(.5,.72,p.y));vec2 c=vec2(.469,.36);vec2 o=(q-c)*(1.+D*.9);o.x*=1.+arm*D*1.9;o.y-=arm*D*(ax*.8+.04);q=c+o+Z*D;ps*=1.+D*.7;k=clamp(S*1.7-r.x*.7,0.,1.);}' +
     // 2 · la figura diventa il mare: si scioglie dal basso, la testa per ultima
@@ -39,8 +39,8 @@ function scena(o) {
     'k=k*k*(3.-2.*k);vec2 from=mix(se,px,vis);vec2 pos=mix(from,se,k);' +
     'float sl=.16+.84*smoothstep(-.45,.95,h);float as=min(1.,sl*mix(1.25,.7,r.z));a=mix(al,as,k)*mix(1.,k,1.-vis);lu=mix(0.,sl,k);float szs=d*mix(1.75,.95,r.z)*(tel>.5?.85:1.);gl_PointSize=mix(ps,szs,k);' +
     'gl_Position=vec4(pos/V*2.-1.,0.,1.);gl_Position.y*=-1.;}',
-    'precision highp float;uniform vec3 c0,c1,c2;varying float a;varying float lu;void main(){float rr=length(gl_PointCoord-.5);float m=1.-smoothstep(.32,.5,rr);vec3 c=mix(c0,mix(c1,c2,smoothstep(.55,1.,lu)),step(.001,lu));gl_FragColor=vec4(c,1.)*a*m;}');
-  var U = {}; ['V', 'F', 'Z', 's', 't', 'd', 'G', 'S', 'A', 'Mp', 'hf', 'tel', 'modo', 'c0', 'c1', 'c2'].forEach(function (k) { U[k] = gl.getUniformLocation(P1, k) });
+    'precision highp float;uniform vec3 c0,c1,c2,c3;varying float a;varying float lu;varying float gv;void main(){float rr=length(gl_PointCoord-.5);float m=1.-smoothstep(.32,.5,rr);vec3 c=mix(mix(c0,c3,gv),mix(c1,c2,smoothstep(.55,1.,lu)),step(.001,lu));gl_FragColor=vec4(c,1.)*a*m;}');
+  var U = {}; ['V', 'F', 'Z', 's', 't', 'd', 'G', 'S', 'A', 'Mp', 'hf', 'tel', 'modo', 'c0', 'c1', 'c2', 'c3'].forEach(function (k) { U[k] = gl.getUniformLocation(P1, k) });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   var b1 = gl.createBuffer(), ap = gl.getAttribLocation(P1, 'p'), ar = gl.getAttribLocation(P1, 'r'), an = gl.getAttribLocation(P1, 'n');
   var of = document.createElement('canvas'); of.width = 431; of.height = 459; var oc = of.getContext('2d', { willReadFrequently: true }); oc.scale(4, 4); oc.fill(new Path2D(M.PK), 'evenodd'); var AL = oc.getImageData(0, 0, 431, 459).data;
@@ -55,7 +55,7 @@ function scena(o) {
   palco.addEventListener('pointermove', function (e) { var r = palco.getBoundingClientRect(); mp = [e.clientX - r.left, e.clientY - r.top]; actT = 1 }); palco.addEventListener('pointerleave', function () { actT = 0 });
   palco.addEventListener('touchmove', function (e) { var r = palco.getBoundingClientRect(), k = e.touches[0]; mp = [k.clientX - r.left, k.clientY - r.top]; actT = 1 }, { passive: true }); palco.addEventListener('touchend', function () { actT = 0 });
   function rgb(k) { return M.C[k].map(function (x) { return x / 255 }) }
-  var pr = rgb('prugna'), la = rgb('lavanda'), av = rgb('avorio');
+  var pr = rgb('prugna'), la = rgb('lavanda'), av = rgb('avorio'), ol = rgb('oliva');
 
   function quadro(s, t) {
     var dt = Math.min(.05, Math.max(0, t - last)); last = t; leggi(); if (!M.RM) qs += (q - qs) * Math.min(1, dt * 5.5); if (Math.abs(q - qs) < .0004) qs = q; testi(); if (!W) return; act += (actT - act) * Math.min(1, dt * 2);
@@ -65,7 +65,7 @@ function scena(o) {
     gl.uniform2f(U.V, W, H); gl.uniform2f(U.Mp, mp[0], mp[1]); gl.uniform3f(U.F, f.x - (h - f.h) * .47, f.y - (h - f.h) * .5, h); gl.uniform2f(U.Z, (W / 2 - (f.x + .469 * h)) / h, (H * .42 - (f.y + .36 * h)) / h);
     gl.uniform1f(U.s, s); gl.uniform1f(U.t, t % 4000); gl.uniform1f(U.d, DPR * 1.75); gl.uniform1f(U.G, G); gl.uniform1f(U.S, S); gl.uniform1f(U.A, act); gl.uniform1f(U.modo, modo);
     gl.uniform1f(U.hf, Math.min(1, Math.max(5500, f.h * f.h * .038) / N)); gl.uniform1f(U.tel, W < 860 ? 1 : 0);
-    gl.uniform3f(U.c0, pr[0] + (la[0] - pr[0]) * b, pr[1] + (la[1] - pr[1]) * b, pr[2] + (la[2] - pr[2]) * b); gl.uniform3f(U.c1, la[0], la[1], la[2]); gl.uniform3f(U.c2, av[0], av[1], av[2]);
+    gl.uniform3f(U.c0, pr[0] + (la[0] - pr[0]) * b, pr[1] + (la[1] - pr[1]) * b, pr[2] + (la[2] - pr[2]) * b); gl.uniform3f(U.c1, la[0], la[1], la[2]); gl.uniform3f(U.c2, av[0], av[1], av[2]); gl.uniform3f(U.c3, ol[0] + (la[0] - ol[0]) * b, ol[1] + (la[1] - ol[1]) * b, ol[2] + (la[2] - ol[2]) * b);
     gl.drawArrays(gl.POINTS, 0, N);
   }
   M.subs.push(quadro); if (M.RM) addEventListener('scroll', function () { quadro(1, 0) }, { passive: true });

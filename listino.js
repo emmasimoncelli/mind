@@ -4,9 +4,9 @@
 function dettaglio(t) { return '<p>' + t[5] + '<br><b>Ideale per</b> ' + t[6] + '</p><button class="btn" type="button" data-book="' + t[1] + '">Prenota</button>' }
 
 var FORME = {};
-function forme(N) {
+function forme(N, altre) {
   return M.ready.then(function (j) {
-    M.T.forEach(function (t) {
+    M.T.map(function (t) { return t[2] }).concat(altre || []).forEach(function (nome) { var t = [0, 0, nome];
       var k = t[2] + N; if (FORME[k]) return; var o = j[t[2]], v = o.v.split(' ').map(Number), c = document.createElement('canvas'); c.width = c.height = 220; var g = c.getContext('2d', { willReadFrequently: true });
       g.scale(220 / 72, 220 / 72); g.translate(-v[0], -v[1]); g.fill(new Path2D(o.d), 'evenodd'); var d = g.getImageData(0, 0, 220, 220).data, px = [];
       for (var q = 0; q < 220 * 220; q++) if (d[q * 4 + 3] > 120) px.push(q);
@@ -25,7 +25,7 @@ function campo(cv, o) {
     if (!vis) return; requestAnimationFrame(frame); var dt = Math.min(.05, (now - last) / 1000); last = now; if (!W) return; var t = now / 1000, bx = forma && (typeof box === 'function' ? box(W, H) : box);
     x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = o.col; x.beginPath();
     P.forEach(function (p, n) {
-      if (forma && !p.libero) { var f = forma[n % forma.length], e = 1 - Math.exp(-p.k * 2.2 * dt); p.x += (bx.x + f[0] * bx.s + Math.sin(t * .7 + n) * 1.5 - p.x) * e; p.y += (bx.y + f[1] * bx.s + Math.cos(t * .6 + n) * 1.2 - p.y) * e }
+      if (forma && !p.libero) { var f = forma[n % forma.length], e = 1 - Math.exp(-p.k * 2.2 * dt); var mo = typeof o.mossa === "function" ? o.mossa() : (o.mossa || 1.5); p.x += (bx.x + f[0] * bx.s + Math.sin(t * .7 + n) * mo - p.x) * e; p.y += (bx.y + f[1] * bx.s + Math.cos(t * .6 + n * 1.3) * mo * .8 - p.y) * e }
       else { p.a += Math.sin(t * .3 + n) * .6 * dt; var sp = 14 * p.s * dt; p.x += Math.cos(p.a) * sp; p.y += Math.sin(p.a) * sp * .6 - 1.2 * dt; if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10 }
       var px = p.x, py = p.y, r = o.r * p.r; x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.283);
     });
