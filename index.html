@@ -49,7 +49,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .tw{position:relative;perspective:1400px;padding:4% 0}
 .tw>canvas{position:absolute;inset:-14% -10% -22%;width:120%;height:136%;pointer-events:none}
 .bu{position:relative;width:100%;aspect-ratio:3/2;background:var(--avorio);color:var(--prugna);transform:rotate(-3deg);overflow:hidden;padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;transition:transform 1.6s var(--slow)}
-.bu>span{position:relative;z-index:1}.bu .t{font-size:6.8cqw;font-weight:200;letter-spacing:-.03em;line-height:1}
+.bu>span{position:relative;z-index:1}.bu>.sm{color:var(--oliva)}.bu .t{font-size:6.8cqw;font-weight:200;letter-spacing:-.03em;line-height:1}
 .bu .riga{display:flex;align-items:flex-end;gap:2.2cqw;font-size:clamp(12px,2.1cqw,15px);font-weight:500;margin-top:-3cqw;width:var(--rw,60%)}.bu .linea{flex:1;position:relative;height:8cqw;border-bottom:1px solid rgba(62,42,61,.45)}
 .bu .linea canvas{position:absolute;left:0;bottom:-5.6cqw;width:100%;height:17cqw;transform:rotate(-2deg);transform-origin:0 70%;pointer-events:none}
 .bu .f{font-size:clamp(12px,2.1cqw,15px);font-weight:500}.bu .f em{display:block;font-style:italic;font-weight:300;font-size:clamp(18px,3.9cqw,30px);letter-spacing:-.02em;margin-bottom:6px;min-height:1.25em;max-width:13ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,7 +86,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 <footer class="fo gr scuro" id="contatti"><div class="g"><div><span class="sm">Contatti</span>telefono: 333 444 5566<br>mail: info@mind.it<br>instagram: mind.centro<span class="cp">© 2026 Mind</span></div><div><span class="sm">Orari</span>lun – ven 9:00 – 19:30<br>sabato 9:00 – 13:00<br>su appuntamento</div><button class="btn" type="button" data-book>Prenota</button></div>
 <div class="sig"><canvas class="st" id="cs"></canvas></div></footer>
 
-<script src="comune.js"></script><script src="scena.js"></script><script src="scrittura.js"></script><script src="listino.js"></script><script>
+<script src="comune.js"></script><script src="scena.js"></script><script src="scrittura.js"></script><script src="listino.js"></script><script src="cursore.js"></script><script>
 /* trattamenti */
 listinoSfondo(M.$('.l1'));
 M.chrome('');
@@ -110,4 +110,5 @@ if(!M.RM&&matchMedia('(hover:hover)').matches){var tw=M.$('#tw'),bu=M.$('#bu');t
 M.stipple(M.$('#cs'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.lavanda,dir:[.1,1],start:.15,fade:.55,spread:.03,place:function(W,H){return{x:0,y:0,s:W/354.5}}});
 /* la parola "respira" si allarga e si stringe insieme al simbolo */
 (function(){var h=M.$('.hero h1 i');M.subs.push(function(s){h.style.letterSpacing=(-.07+.07*s).toFixed(4)+'em'})})();
+Cursore.stile('1');
 </script></body></html>

@@ -1,6 +1,6 @@
 /* Mind · il nome sul buono scritto a mano: dal carattere corsivo si ricava la linea centrale
    di ogni tratto, e una punta di stilografica la ripercorre da sinistra a destra. */
-function scritturaAMano(cv, font) {
+function scritturaAMano(cv, font, inchiostro) {
   var DPR = Math.min(2, devicePixelRatio || 1), x = cv.getContext('2d'), anim = 0;
   function scheletro(nome, W, H, fs) {
     var c = document.createElement('canvas'); c.width = W; c.height = H; var o = c.getContext('2d', { willReadFrequently: true });
@@ -55,7 +55,7 @@ function scritturaAMano(cv, font) {
     pts = scheletro(nome, Math.round(W * S), Math.round(H * S), fs * S);
     var r = fs * .026, tot = pts.length, dur = Math.min(2.8, .7 + nome.length * .17) * 1000, t0 = performance.now(), fatti = 0, sd = 3;
     function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647 }
-    x.fillStyle = '#1d1820';
+    x.fillStyle = inchiostro || '#1d1820';
     function tratto(n) {
       for (; fatti < n; fatti++) {
         var p = pts[fatti], px = p[0] / S, py = p[1] / S, q = pts[fatti - 1];

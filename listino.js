@@ -18,16 +18,16 @@ function forme(N) {
 /* pallini: i primi n si raccolgono nella forma, gli altri (liberi) restano sempre sparsi a fluttuare */
 function campo(cv, o) {
   var x = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1), N = o.n + (o.liberi || 0), P = [], W, H, vis = false, last = 0, forma = null, box = null;
-  for (var i = 0; i < N; i++) P.push({ x: Math.random(), y: Math.random(), a: Math.random() * 6.28, s: .6 + Math.random() * .8, k: .7 + Math.random() * 1.5, r: i < o.n ? .75 + Math.random() * .6 : .35 + Math.random() * .55, libero: i >= o.n });
-  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR }
+  for (var i = 0; i < N; i++) P.push({ x: Math.random() * 1400, y: Math.random() * 2000, a: Math.random() * 6.28, s: .6 + Math.random() * .8, k: .7 + Math.random() * 1.5, r: i < o.n ? .75 + Math.random() * .6 : .6 + Math.random() * .6, libero: i >= o.n });
+  function size() { var w = cv.clientWidth, h = cv.clientHeight; if (!w || (Math.abs(w - W) < 1 && Math.abs(h - H) < 1)) return; if (!W) P.forEach(function (p) { p.x = p.x / 1400 * w; p.y = p.y / 2000 * h }); else { if (w !== W) P.forEach(function (p) { p.x *= w / W }); var k = h / H; if (k > 1.3 || k < .77) P.forEach(function (p) { p.y *= k }) } W = w; H = h; cv.width = W * DPR; cv.height = H * DPR }
   size(); new ResizeObserver(size).observe(cv);
   function frame(now) {
     if (!vis) return; requestAnimationFrame(frame); var dt = Math.min(.05, (now - last) / 1000); last = now; if (!W) return; var t = now / 1000, bx = forma && (typeof box === 'function' ? box(W, H) : box);
     x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = o.col; x.beginPath();
     P.forEach(function (p, n) {
-      if (forma && !p.libero) { var f = forma[n % forma.length], e = 1 - Math.exp(-p.k * 2.2 * dt); p.x += ((bx.x + f[0] * bx.s) / W + Math.sin(t * .7 + n) * .0012 - p.x) * e; p.y += ((bx.y + f[1] * bx.s) / H + Math.cos(t * .6 + n) * .0008 - p.y) * e }
-      else { p.a += Math.sin(t * .3 + n) * .6 * dt; var sp = .018 * p.s * dt; p.x += Math.cos(p.a) * sp * (H / W > 1 ? 1 : H / W); p.y += Math.sin(p.a) * sp * .6 - .0015 * dt; if (p.x < -.02) p.x = 1.02; if (p.x > 1.02) p.x = -.02; if (p.y < -.02) p.y = 1.02; if (p.y > 1.02) p.y = -.02 }
-      var px = p.x * W, py = p.y * H, r = o.r * p.r; x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.283);
+      if (forma && !p.libero) { var f = forma[n % forma.length], e = 1 - Math.exp(-p.k * 2.2 * dt); p.x += (bx.x + f[0] * bx.s + Math.sin(t * .7 + n) * 1.5 - p.x) * e; p.y += (bx.y + f[1] * bx.s + Math.cos(t * .6 + n) * 1.2 - p.y) * e }
+      else { p.a += Math.sin(t * .3 + n) * .6 * dt; var sp = 14 * p.s * dt; p.x += Math.cos(p.a) * sp; p.y += Math.sin(p.a) * sp * .6 - 1.2 * dt; if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10 }
+      var px = p.x, py = p.y, r = o.r * p.r; x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.283);
     });
     x.fill();
   }
@@ -37,7 +37,7 @@ function campo(cv, o) {
 
 function listinoSfondo(box) {
   var ls = box.querySelector('.ls'), cmp = box.querySelector('canvas.cmp'), tel = innerWidth < 861, NF = tel ? 1500 : 2800;
-  var C = campo(cmp, { n: NF, liberi: tel ? 380 : 760, col: 'rgba(180,169,184,.5)', r: tel ? 1.3 : 1.45 });
+  var C = campo(cmp, { n: NF, liberi: tel ? 380 : 760, col: 'rgba(125,132,102,.42)', r: tel ? 1.6 : 1.6 });
   /* l'icona sta al centro della parte di sezione che stai guardando, grande */
   function dove(w, h) { var l = Math.min(w * (w < 861 ? .92 : .58), innerHeight * (w < 861 ? .62 : .8)), top = cmp.getBoundingClientRect().top, cy = Math.min(h - l / 2, Math.max(l / 2, innerHeight / 2 - top)); return { x: (w - l) / 2, y: cy - l / 2, s: l } }
   var aperto = null;
