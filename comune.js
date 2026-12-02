@@ -48,8 +48,8 @@ var subs=[];function breath(pb,say,hint){var mode='auto',t0=performance.now(),la
   if(mode==='auto'){var ph=((now-t0)/1000%10)/10,tg=ph<.4?(1-Math.cos(Math.PI*ph/.4))/2:(1+Math.cos(Math.PI*(ph-.4)/.6))/2;setSay(ph<.36?'inspira':ph<.46?'trattieni':ph<.86?'espira':'lascia andare');s+=(tg-s)*Math.min(1,dt*3)}
   else if(mode==='in'){s+=(1-s)*dt/1.2;held+=dt}else{s-=s*dt/1.8;idle+=dt;if(idle>6){mode='auto';t0=now-9500;setHint(n?'tieni premuto di nuovo, quando vuoi':'tieni premuto il simbolo e respira con lui')}}
   if(vis)subs.forEach(function(f){f(s,now/1000)})}
- function down(e){if(e)e.preventDefault();if(mode==='in')return;mode='in';held=0;setSay('inspira');if(n===0)setHint('quando hai inspirato, lascia andare')}
- function up(){if(mode!=='in')return;mode='out';idle=0;setSay('espira');if(held>1.2&&n<3){n++;setHint(NUM[n])}}
+ function down(e){if(e)e.preventDefault();if(mode==='in')return;mode='in';document.dispatchEvent(new CustomEvent('inspiro'));held=0;setSay('inspira');if(n===0)setHint('quando hai inspirato, lascia andare')}
+ function up(){if(mode!=='in')return;mode='out';idle=0;setSay('espira');if(held>1.2&&n<3){n++;setHint(NUM[n]);document.dispatchEvent(new CustomEvent('respiro',{detail:n}))}}
  new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe($('.hero'));
  if(RM){hint.style.display='none';setTimeout(function(){subs.forEach(function(f){f(1,0)})},300);addEventListener('resize',function(){setTimeout(function(){subs.forEach(function(f){f(1,0)})},300)});return}
  pb.addEventListener('pointerdown',function(e){pb.setPointerCapture&&pb.setPointerCapture(e.pointerId);down(e)});['pointerup','pointercancel','lostpointercapture'].forEach(function(k){pb.addEventListener(k,up)});

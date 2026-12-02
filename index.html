@@ -14,7 +14,8 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 .hero .sub{width:calc(var(--fs)*1.02);min-width:250px;font-size:15px;line-height:1.6;margin-top:calc(var(--fs)*.1)}
 .hero .br{position:absolute;z-index:2;text-align:center;transform:translateX(-50%);width:300px;pointer-events:none}
 .hero .br .hint{margin-top:8px}
-
+/* il respiro non ha scritte: è la parola "respira" che respira con il simbolo */
+.hero .br{display:none}
 /* la scena: la testata resta ferma mentre scorri, poi si entra nell'abbraccio */
 .scena{position:relative;height:330svh;background:var(--scura)}
 .scena .hero{position:sticky;top:0;height:100svh;min-height:0}
@@ -31,7 +32,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .ls{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,90px);align-items:start;border-top:1px solid}
 .it{border-bottom:1px solid rgba(62,42,61,.25)}
 .it>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;background:none;border:0;padding:19px 0;text-align:left;cursor:pointer;transition:padding .9s var(--slow)}
-.it:hover>button,.it.open>button{padding-left:14px}.it.open .nm{font-style:italic}
+@media (hover:hover){.it:hover>button{padding-left:14px}}.it.open>button{padding-left:14px}.it.open .nm{font-style:italic}
 .it .nm{font-size:clamp(23px,2.35vw,40px);font-weight:300;letter-spacing:-.03em;line-height:1.1}.it .m{font-size:13px;font-weight:500;white-space:nowrap}
 .it .d>div{padding:4px 14px 26px}.it .d p{font-size:15px;line-height:1.6;margin-bottom:18px;max-width:430px}.it .d b{font-weight:600}
 .l1 canvas.cmp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -60,7 +61,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .fo .cp{display:block;margin-top:.3em;font-size:.86em;opacity:.7}
 
 @media (max-width:860px){
-.hero{--fs:30vw}.hero .bl{right:var(--pad);bottom:96px}
+.hero{--fs:30vw}.hero .bl{right:var(--pad);bottom:auto;top:108px}
 .hero .dt h2{font-size:13.2vw}.hero .dt{right:var(--pad)}
 .ls{grid-template-columns:1fr}.fo{height:auto;padding-bottom:calc((100vw - 2*var(--pad))*.426*.9)}.fo .g{grid-template-columns:1fr 1fr;gap:26px 20px;padding-top:44px}.fo .g .btn{grid-column:1/-1}
 .mem{min-height:620px}.mem .ph{width:100%;height:62%;bottom:auto}.mem .in2{justify-content:flex-end;gap:26px}
@@ -90,8 +91,8 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 listinoSfondo(M.$('.l1'));
 M.chrome('');
 /* testata */
-function fig(W,H){if(W<860){var h=Math.min(H*.37,W*.8);return{x:(W-h*.9384)/2,y:H*.11,h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
-function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=f.y+f.h*(h.clientWidth<860?1.07:1.12)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
+function fig(W,H){if(W<860){var h=Math.min(H*.52,W*1.1);return{x:W-h*.9384*.8,y:Math.max(H*.35,108+W*.42),h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
+function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=Math.min(h.clientHeight-70,f.y+f.h*(h.clientWidth<860?1.04:1.12))+'px';if(h.clientWidth<860)b.style.left=Math.min(h.clientWidth-150,f.x+f.h*.47)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
 scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt h2'),mid:M.$('.dt .mid'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
 /* buono */
 M.stipple(M.$('#cb'),{d:M.PK,vb:[0,0,107.65,114.72],c:M.C.prugna,start:.02,fade:.97,place:function(W,H){return{x:W*.4525,y:H*.067,s:W*.65/107.65}}});
@@ -107,4 +108,6 @@ function riga(){var um=M.$('#bu .um'),t=M.$('#bu .t'),rg=M.$('#riga');rg.style.s
 if(!M.RM&&matchMedia('(hover:hover)').matches){var tw=M.$('#tw'),bu=M.$('#bu');tw.addEventListener('pointermove',function(e){var r=tw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bu.style.transform='rotate(-3deg) rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'});tw.addEventListener('pointerleave',function(){bu.style.transform=''})}
 /* footer */
 M.stipple(M.$('#cs'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.lavanda,dir:[.1,1],start:.15,fade:.55,spread:.03,place:function(W,H){return{x:0,y:0,s:W/354.5}}});
+/* la parola "respira" si allarga e si stringe insieme al simbolo */
+(function(){var h=M.$('.hero h1 i');M.subs.push(function(s){h.style.letterSpacing=(-.06+.05*s).toFixed(4)+'em'})})();
 </script></body></html>
