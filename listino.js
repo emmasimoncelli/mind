@@ -36,8 +36,8 @@ function campo(cv, o) {
 }
 
 function listinoSfondo(box) {
-  var ls = box.querySelector('.ls'), cmp = box.querySelector('canvas.cmp'), tel = innerWidth < 861, NF = tel ? 900 : 1700;
-  var C = campo(cmp, { n: NF, liberi: tel ? 260 : 520, col: 'rgba(180,169,184,.42)', r: tel ? 2.4 : 2.8 });
+  var ls = box.querySelector('.ls'), cmp = box.querySelector('canvas.cmp'), tel = innerWidth < 861, NF = tel ? 1500 : 2800;
+  var C = campo(cmp, { n: NF, liberi: tel ? 380 : 760, col: 'rgba(180,169,184,.5)', r: tel ? 1.3 : 1.45 });
   /* l'icona sta al centro della parte di sezione che stai guardando, grande */
   function dove(w, h) { var l = Math.min(w * (w < 861 ? .92 : .58), innerHeight * (w < 861 ? .62 : .8)), top = cmp.getBoundingClientRect().top, cy = Math.min(h - l / 2, Math.max(l / 2, innerHeight / 2 - top)); return { x: (w - l) / 2, y: cy - l / 2, s: l } }
   var aperto = null;
