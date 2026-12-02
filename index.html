@@ -97,7 +97,7 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 listinoSfondo(M.$('.l1'));
 M.chrome('');
 /* testata */
-function fig(W,H){if(W<860){var bl=M.$('.hero .bl'),top=92,lib=H-top-(bl?bl.offsetHeight:180)-Math.max(28,H*.05)-28,h=Math.max(160,Math.min(W*1.05,lib));return{x:W-h*.9384*.84,y:top,h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
+function fig(W,H){if(W<860){var bl=M.$('.hero .bl'),top=92,lib=H-top-(bl?bl.offsetHeight:180)-Math.max(28,H*.05)-28,h=Math.max(160,Math.min(W*1.05,lib));return{x:W-h*.9384*.84,y:top,h:h}}var h2=Math.min(H*.84,W*.5);return{x:W*.74-h2*.47,y:Math.max(100,H*.12),h:h2}}
 function voce(){var h=M.$('.hero'),f=fig(h.clientWidth,h.clientHeight),b=M.$('#br');b.style.left=f.x+f.h*.47+'px';b.style.top=Math.min(h.clientHeight-70,f.y+f.h*(h.clientWidth<860?1.04:1.12))+'px';if(h.clientWidth<860)b.style.left=Math.min(h.clientWidth-150,f.x+f.h*.47)+'px'}voce();new ResizeObserver(voce).observe(M.$('.hero'));
 scena({modo:1,box:M.$('#scena'),palco:M.$('#palco'),cv:M.$('#cv'),fig:fig,fuori:[M.$('.hero .bl'),M.$('#br')],slitta:M.$('.hero .bl'),dentro:M.$('.dt h2'),mid:M.$('.dt .mid'),pb:M.$('#pb')});M.hit(M.$('#pb'),fig);M.breath(M.$('#pb'),M.$('#say'),M.$('#hint'));
 /* buono */
@@ -131,6 +131,6 @@ M.stipple(M.$('#rl2'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.oliva,dot:.5,dens:.22,dir
 /* footer */
 M.stipple(M.$('#cs'),{d:M.LK,vb:[0,0,354.5,151],c:M.C.lavanda,dir:[.1,1],start:.15,fade:.55,spread:.03,place:function(W,H){return{x:0,y:0,s:W/354.5}}});
 /* la parola "respira" si allarga e si stringe insieme al simbolo */
-(function(){var h=M.$('.hero h1 i');M.subs.push(function(s){h.style.letterSpacing=(-.07+.07*s).toFixed(4)+'em'})})();
+(function(){var h=M.$('.hero h1 i');M.subs.push(function(s){h.style.letterSpacing=(-.07*s).toFixed(4)+'em'})})();
 Cursore.stile('1');
 </script></body></html>
