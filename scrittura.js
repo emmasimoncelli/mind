@@ -51,7 +51,7 @@ function scritturaAMano(cv, font) {
     var W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = W * DPR; cv.height = H * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
     if (!nome) return;
     var fs = H * .74, S = 2, pts;
-    var mis = document.createElement('canvas').getContext('2d'); mis.font = fs + 'px ' + font; var w = mis.measureText(nome).width; if (w > W * .96) fs *= W * .96 / w;
+    var mis = document.createElement('canvas').getContext('2d'); mis.font = fs + 'px ' + font; var w = mis.measureText(nome).width; if (w > W * .9) fs *= W * .9 / w;
     pts = scheletro(nome, Math.round(W * S), Math.round(H * S), fs * S);
     var r = fs * .026, tot = pts.length, dur = Math.min(2.8, .7 + nome.length * .17) * 1000, t0 = performance.now(), fatti = 0, sd = 3;
     function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647 }

@@ -20,21 +20,22 @@ h1,h2,h3{font-weight:200;letter-spacing:-.045em}
 .scena .hero{position:sticky;top:0;height:100svh;min-height:0}
 .hero .dt{position:absolute;z-index:3;left:var(--pad);top:clamp(100px,15svh,170px);pointer-events:none}.hero .dt>*{opacity:0;visibility:hidden}
 .hero .dt h2{font-size:min(9.4vw,21svh);line-height:.9}
-.hero .dt .mid{font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:430px;margin-bottom:clamp(18px,3.4svh,40px)}.hero .dt h2{color:var(--avorio)}
+.hero .dt .mid{font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:430px;margin-top:clamp(18px,3.4svh,40px)}.hero .dt h2{color:var(--avorio)}
 .hero.buio{background:var(--scura)}
 body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .btn{--bf:var(--avorio);--bt:var(--prugna)}
 .scrivi{display:block}
 
-/* trattamenti */
-.tr{padding:clamp(70px,9vw,140px) var(--pad)}
-.tr .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px;margin-bottom:clamp(30px,4vw,56px)}.tr h2{font-size:clamp(46px,6.6vw,118px)}
-.ls{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,90px);align-items:start;border-top:1px solid}
-.it{border-bottom:1px solid rgba(62,42,61,.25);--gc:var(--lavanda);--gm:linear-gradient(90deg,#000,transparent 95%)}
-.it::before{opacity:0;transition:opacity 1.2s var(--slow)}.it::after{display:none}.it:hover::before,.it.open::before{opacity:1}
+/* trattamenti: elenco completo, dietro i pallini che disegnano le icone */
+.tr{position:relative;padding:clamp(70px,9vw,140px) var(--pad)}
+.tr .hd{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px;margin-bottom:clamp(30px,4vw,56px)}.tr h2{font-size:clamp(46px,6.6vw,118px)}
+.ls{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,90px);align-items:start;border-top:1px solid}
+.it{border-bottom:1px solid rgba(62,42,61,.25)}
 .it>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;background:none;border:0;padding:19px 0;text-align:left;cursor:pointer;transition:padding .9s var(--slow)}
-.it:hover>button,.it.open>button{padding-left:18px}
-.it .nm{font-size:clamp(23px,2.35vw,40px);font-weight:200;letter-spacing:-.03em;line-height:1.1}.it .m{font-size:13px;font-weight:500;white-space:nowrap}
-.it .d{display:flex;gap:20px}.it .d>div{padding:4px 18px 26px}.it .d p{font-size:15px;line-height:1.6;margin-bottom:18px;max-width:430px}.it .d b{font-weight:600}.it .icon{font-size:44px;display:block;margin-bottom:14px}
+.it:hover>button,.it.open>button{padding-left:14px}.it.open .nm{font-style:italic}
+.it .nm{font-size:clamp(23px,2.35vw,40px);font-weight:300;letter-spacing:-.03em;line-height:1.1}.it .m{font-size:13px;font-weight:500;white-space:nowrap}
+.it .d>div{padding:4px 14px 26px}.it .d p{font-size:15px;line-height:1.6;margin-bottom:18px;max-width:430px}.it .d b{font-weight:600}
+.l1 canvas.cmp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:860px){.ls{grid-template-columns:1fr}}
 
 /* regala un respiro: il bigliettino si scrive mentre lo guardi */
 .gi{background:var(--lavanda);--gc:var(--avorio);--gm:radial-gradient(75% 90% at 78% 50%,#000,#0007 45%,transparent);padding:clamp(80px,10vw,160px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:center;overflow:hidden}
@@ -49,31 +50,30 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 .bu{position:relative;width:100%;aspect-ratio:3/2;background:var(--avorio);color:var(--prugna);transform:rotate(-3deg);overflow:hidden;padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;transition:transform 1.6s var(--slow)}
 .bu>span{position:relative;z-index:1}.bu .t{font-size:6.8cqw;font-weight:200;letter-spacing:-.03em;line-height:1}
 .bu .riga{display:flex;align-items:flex-end;gap:2.2cqw;font-size:clamp(12px,2.1cqw,15px);font-weight:500;margin-top:-3cqw;width:var(--rw,60%)}.bu .linea{flex:1;position:relative;height:8cqw;border-bottom:1px solid rgba(62,42,61,.45)}
-.bu .linea canvas{position:absolute;left:-1cqw;bottom:-4.6cqw;width:calc(100% + 14cqw);height:17cqw;transform:rotate(-2deg);transform-origin:0 70%;pointer-events:none}
+.bu .linea canvas{position:absolute;left:0;bottom:-5.6cqw;width:100%;height:17cqw;transform:rotate(-2deg);transform-origin:0 70%;pointer-events:none}
 .bu .f{font-size:clamp(12px,2.1cqw,15px);font-weight:500}.bu .f em{display:block;font-style:italic;font-weight:300;font-size:clamp(18px,3.9cqw,30px);letter-spacing:-.02em;margin-bottom:6px;min-height:1.25em;max-width:13ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* footer */
-.fo{background:var(--scura);color:var(--avorio);padding:clamp(30px,3vw,50px) var(--pad) 0;overflow:hidden;--gc:var(--oliva);--gm:radial-gradient(60% 80% at 100% 100%,#000,transparent)}
-.fo .g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:36px 60px;font-size:15px;line-height:1.75}.fo .sm{display:block;margin-bottom:8px;opacity:.75}
-.sig{position:relative;height:calc((100vw - 2*var(--pad))*.426*.76);margin-top:clamp(-40px,-2vw,-8px);overflow:hidden}.sig canvas.st{height:calc(100% / .76)}
-.end{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;font-size:13px;opacity:.75;margin-top:clamp(18px,2vw,28px);position:relative;z-index:1}
+.fo{position:relative;background:var(--scura);color:var(--avorio);padding:0 var(--pad);height:calc((100vw - 2*var(--pad))*.426*.9 + clamp(26px,2.4vw,44px));overflow:hidden;--gc:var(--oliva);--gm:radial-gradient(60% 80% at 100% 100%,#000,transparent)}
+.fo .g{position:relative;z-index:1;display:grid;grid-template-columns:21% 48% 1fr;padding-top:clamp(40px,4.4vw,80px);font-size:clamp(13px,1.05vw,16px);line-height:1.7}.fo .g .btn{justify-self:start;align-self:start}.fo .sm{display:block;margin-bottom:8px;opacity:.75}
+.sig{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:calc((100vw - 2*var(--pad))*.426*.9);overflow:hidden}.sig canvas.st{height:calc(100% / .9)}
+.fo .cp{display:block;margin-top:.3em;font-size:.86em;opacity:.7}
 
 @media (max-width:860px){
 .hero{--fs:30vw}.hero .bl{right:var(--pad);bottom:96px}
 .hero .dt h2{font-size:13.2vw}.hero .dt{right:var(--pad)}
-.ls{grid-template-columns:1fr}
+.ls{grid-template-columns:1fr}.fo{height:auto;padding-bottom:calc((100vw - 2*var(--pad))*.426*.9)}.fo .g{grid-template-columns:1fr 1fr;gap:26px 20px;padding-top:44px}.fo .g .btn{grid-column:1/-1}
 .mem{min-height:620px}.mem .ph{width:100%;height:62%;bottom:auto}.mem .in2{justify-content:flex-end;gap:26px}
-.gi{grid-template-columns:1fr}.tw{order:-1}}
+.gi{grid-template-columns:1fr}.gi>div:first-child{display:contents}.gi h2{order:1}.gi label{order:2}.tw{order:3;margin-top:10px}.gi .btn{order:4;justify-self:start;margin-top:10px}}
 </style></head><body>
 <main id="top">
 <section class="scena" id="scena"><div class="hero gr" id="palco"><canvas id="cv"></canvas>
 <div class="bl"><h1><span>Prima di tutto,</span><i>respira</i></h1></div>
 <button class="pb" id="pb" type="button" aria-label="Tieni premuto per inspirare, lascia per espirare"></button>
 <div class="br" id="br"><span class="say sm" id="say">inspira</span><span class="hint" id="hint">tieni premuto il simbolo e respira con lui</span></div>
-<div class="dt" id="centro"><p class="mid">Mind è un centro estetico e olistico. Massaggi, trattamenti olistici ed estetica, un’ora solo per te.</p><h2>abbraccia<br><i>il tuo equilibrio</i></h2></div></div></section>
+<div class="dt" id="centro"><h2>abbraccia<br><i>il tuo equilibrio</i></h2><p class="mid">Mind è un centro estetico e olistico. Massaggi, trattamenti olistici ed estetica, un’ora solo per te.</p></div></div></section>
 
-<section class="tr" id="trattamenti"><div class="hd"><h2>Scegli <i>il tuo trattamento</i></h2><div class="tabs" id="tabs"></div></div><div class="ls" id="ls"></div></section>
-
+<section class="tr l1" id="trattamenti"><canvas class="cmp" aria-hidden="true"></canvas><div class="hd"><h2>Scegli <i>il tuo trattamento</i></h2></div><div class="ls"></div></section>
 <section class="gi gr" id="regali">
 <div><h2>Regala<br><i>un respiro</i></h2>
 <label class="sm" for="gN">Per chi è<input id="gN" maxlength="18" autocomplete="off" placeholder="scrivi un nome"></label>
@@ -82,13 +82,12 @@ body.dentro .nav{color:var(--avorio);background:transparent}body.dentro .nav .bt
 </section>
 </main>
 
-<footer class="fo gr scuro" id="contatti"><div class="g"><div><span class="sm">Contatti</span>telefono: 333 444 5566<br>mail: info@mind.it<br>instagram: mind.centro</div><div><span class="sm">Orari</span>lun – ven 9:00 – 19:30<br>sabato 9:00 – 13:00<br>su appuntamento</div><button class="btn" type="button" data-book>Prenota</button></div>
-<div class="end"><span>© 2026 Mind · centro estetico e olistico</span></div><div class="sig"><canvas class="st" id="cs"></canvas></div></footer>
+<footer class="fo gr scuro" id="contatti"><div class="g"><div><span class="sm">Contatti</span>telefono: 333 444 5566<br>mail: info@mind.it<br>instagram: mind.centro<span class="cp">© 2026 Mind</span></div><div><span class="sm">Orari</span>lun – ven 9:00 – 19:30<br>sabato 9:00 – 13:00<br>su appuntamento</div><button class="btn" type="button" data-book>Prenota</button></div>
+<div class="sig"><canvas class="st" id="cs"></canvas></div></footer>
 
-<script src="comune.js"></script><script src="scena.js"></script><script src="scrittura.js"></script><script>
+<script src="comune.js"></script><script src="scena.js"></script><script src="scrittura.js"></script><script src="listino.js"></script><script>
 /* trattamenti */
-var ls=M.$('#ls');M.T.forEach(function(t){var r=document.createElement('div');r.className='it gr';r.dataset.c=t[0];r.innerHTML='<button type="button" aria-expanded="false"><span class="nm">'+t[1]+'</span><span class="m">'+t[3]+' min &nbsp; € '+t[4]+'</span></button><div class="det"><div class="d"><div><span class="icon" data-icon="'+t[2]+'"></span><p>'+t[5]+'<br><b>Ideale per</b> '+t[6]+'</p><button class="btn" type="button" data-book="'+t[1]+'">Prenota</button></div></div></div>';ls.appendChild(r);M.acc(r)});
-M.tabs(M.$('#tabs'),function(k){M.$$('.it').forEach(function(r){r.classList.toggle('out',!!k&&r.dataset.c!==k);r.classList.remove('in');void r.offsetWidth;r.classList.add('in')})});
+listinoSfondo(M.$('.l1'));
 M.chrome('');
 /* testata */
 function fig(W,H){if(W<860){var h=Math.min(H*.37,W*.8);return{x:(W-h*.9384)/2,y:H*.11,h:h}}var h2=Math.min(H*.7,W*.46);return{x:W*.71-h2*.47,y:H*.115,h:h2}}
@@ -100,10 +99,10 @@ M.stipple(M.$('#cb'),{d:M.PK,vb:[0,0,107.65,114.72],c:M.C.prugna,start:.02,fade:
 M.stipple(M.$('#ch'),{d:'M0,0L300,-16L311,184L11,200Z',vb:[0,-16,311,216],c:M.C.prugna,dir:[0,1],start:0,fade:.72,spread:.1,place:function(W,H){var s=W/1.2/311;return{x:W*.1,y:H*.19,s:s}}});
 /* il nome si scrive a mano, come con la stilografica, quando smetti di digitare */
 var gN=M.$('#gN'),gO=M.$('#gO'),gt,scrivi=scritturaAMano(gO,'"La Belle Aurore", cursive');
-function nome(){var v=gN.value.trim();gO.setAttribute('aria-label',v?'per '+v:'');scrivi(v)}
+function nome(){var v=gN.value.trim();gO.setAttribute('aria-label',v?'per '+v:'');scrivi(v);if(v&&innerWidth<861){var b=M.$('#bu').getBoundingClientRect();if(b.bottom>innerHeight-20||b.top<70)M.$('#bu').scrollIntoView({behavior:M.RM?'auto':'smooth',block:'center'})}}
 gN.addEventListener('input',function(){clearTimeout(gt);gt=setTimeout(nome,M.RM?0:600)});
 /* la riga finisce dove finisce "momento" */
-function riga(){var bu=M.$('#bu'),um=M.$('#bu .um'),rg=M.$('#riga');rg.style.setProperty('--rw',(um.offsetLeft+um.offsetWidth-rg.offsetLeft)+'px')}riga();new ResizeObserver(function(){riga();if(gN.value.trim())nome()}).observe(M.$('#bu'));document.fonts.ready.then(riga);document.fonts.load('40px "La Belle Aurore"');
+function riga(){var um=M.$('#bu .um'),t=M.$('#bu .t'),rg=M.$('#riga');rg.style.setProperty('--rw',(t.offsetLeft+um.offsetLeft+um.offsetWidth-rg.offsetLeft)+'px')}riga();new ResizeObserver(function(){riga();if(gN.value.trim())nome()}).observe(M.$('#bu'));document.fonts.ready.then(riga);document.fonts.load('40px "La Belle Aurore"');
 
 if(!M.RM&&matchMedia('(hover:hover)').matches){var tw=M.$('#tw'),bu=M.$('#bu');tw.addEventListener('pointermove',function(e){var r=tw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bu.style.transform='rotate(-3deg) rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'});tw.addEventListener('pointerleave',function(){bu.style.transform=''})}
 /* footer */

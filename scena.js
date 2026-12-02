@@ -11,7 +11,7 @@ function scena(o) {
   function testi() {
     var fuori = 1 - sm(.02, .2, qs), den = sm(.72, .88, qs), b = buio();
     o.fuori.forEach(function (e) { e.style.opacity = fuori; e.style.visibility = fuori < .01 ? 'hidden' : 'visible' }); if (o.slitta) o.slitta.style.transform = 'translateX(' + (-60 * (1 - fuori)).toFixed(1) + 'px)';
-    if (o.mid) { var mi = sm(.22, .32, qs); o.mid.style.opacity = mi; o.mid.style.visibility = mi < .01 ? 'hidden' : 'visible'; o.mid.style.transform = 'translateY(' + (18 * (1 - mi)).toFixed(1) + 'px)'; o.mid.style.color = 'rgb(' + mix(M.C.prugna, M.C.avorio, b).join(',') + ')' }
+    if (o.mid) { var mi = sm(.84, .94, qs); o.mid.style.opacity = mi; o.mid.style.visibility = mi < .01 ? 'hidden' : 'visible'; o.mid.style.transform = 'translateY(' + (18 * (1 - mi)).toFixed(1) + 'px)'; o.mid.style.color = 'rgb(' + mix(M.C.prugna, M.C.avorio, b).join(',') + ')' }
     o.dentro.style.opacity = den; o.dentro.style.visibility = den < .01 ? 'hidden' : 'visible'; o.dentro.style.transform = 'translateY(' + (34 * (1 - den)).toFixed(1) + 'px)';
     palco.style.backgroundColor = 'rgb(' + mix(M.C.avorio, M.C.scura, b).join(',') + ')';
     document.body.classList.toggle('dentro', b > .5 && box.getBoundingClientRect().bottom > 80); o.pb.style.display = qs > .08 ? 'none' : '';
