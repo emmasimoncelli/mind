@@ -110,13 +110,12 @@ M.$('#cb').insertAdjacentHTML('afterend','<canvas class="st" id="cb2" aria-hidde
 (function(){var cv=M.$('#ch'),to;function draw(){var W=cv.clientWidth,H=cv.clientHeight;if(!W)return;var d=Math.min(2,devicePixelRatio||1),x=cv.getContext('2d');cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);x.fillStyle='#3E2A3D';x.beginPath();var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
  var cx=W*.52,cy=H*.6,rx=W*.46,ry=H*.36;for(var i=0;i<9000;i++){var a=rnd()*6.283,u=Math.sqrt(-2*Math.log(rnd()+1e-9))*.42,px=cx+Math.cos(a)*u*rx,py=cy+Math.sin(a)*u*ry+u*u*ry*.25;if(rnd()>.55)continue;var r=.5+rnd()*.6;x.moveTo(px+r,py);x.arc(px,py,r,0,6.283)}x.globalAlpha=.75;x.fill()}
  new ResizeObserver(function(){clearTimeout(to);to=setTimeout(draw,120)}).observe(cv)})();
-/* pallini sparsi sul fronte: si allontanano e tornano con lo stesso respiro della testata */
-(function(){var cv=M.$('#resp'),x=cv.getContext('2d'),P=[],W,H,d=Math.min(2,devicePixelRatio||1),vis=false,T0=performance.now();
- for(var i=0;i<70;i++){var a=Math.random()*6.283,k=Math.random();P.push({a:a,k:k,ox:.72+Math.cos(a)*(.06+k*.22),oy:.42+Math.sin(a)*(.1+k*.3),r:.6+Math.random()*1.1,c:Math.random()<.25})}
- function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d}size();new ResizeObserver(size).observe(cv);
- function f(now){if(!vis)return;requestAnimationFrame(f);var ph=((now-T0)/1000%10)/10,s=ph<.4?(1-Math.cos(Math.PI*ph/.4))/2:(1+Math.cos(Math.PI*(ph-.4)/.6))/2;if(M.RM)s=.5;
-  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);P.forEach(function(p){var e=.85+.35*(1-s)*(.5+p.k),px=(.72+(p.ox-.72)*e)*W,py=(.42+(p.oy-.42)*e)*H;x.globalAlpha=.35+.45*(1-p.k);x.fillStyle=p.c?'#7D8466':'#3E2A3D';x.beginPath();x.arc(px,py,p.r*W/500,0,6.283);x.fill()})}
- new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(f)}else if(!v)vis=false}).observe(cv)})();
+/* pallini sparsi sul fronte: fermi, come stampati, nel punto a metà del respiro della testata */
+(function(){var cv=M.$('#resp'),P=[],d=Math.min(2,devicePixelRatio||1),sd=5,to;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
+ for(var i=0;i<70;i++){var a=rnd()*6.283,k=rnd();P.push({k:k,ox:.72+Math.cos(a)*(.06+k*.22),oy:.42+Math.sin(a)*(.1+k*.3),r:.6+rnd()*1.1,c:rnd()<.25})}
+ function draw(){var W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;var x=cv.getContext('2d'),s=.5;x.setTransform(d,0,0,d,0,0);
+  P.forEach(function(p){var e=.85+.35*(1-s)*(.5+p.k),px=(.72+(p.ox-.72)*e)*W,py=(.42+(p.oy-.42)*e)*H;x.globalAlpha=.35+.45*(1-p.k);x.fillStyle=p.c?'#7D8466':'#3E2A3D';x.beginPath();x.arc(px,py,p.r*W/500,0,6.283);x.fill()})}
+ new ResizeObserver(function(){clearTimeout(to);to=setTimeout(draw,120)}).observe(cv)})();
 /* il nome si scrive a mano, come con la stilografica, quando smetti di digitare */
 var gN=M.$('#gN'),gO=M.$('#gO'),gt,scrivi=scritturaAMano(gO,'"La Belle Aurore", cursive');
 function nome(){var v=gN.value.trim();gO.setAttribute('aria-label',v?'per '+v:'');scrivi(v);if(v&&innerWidth<861){var b=M.$('#bu').getBoundingClientRect();if(b.bottom>innerHeight-20||b.top<70)M.$('#bu').scrollIntoView({behavior:M.RM?'auto':'smooth',block:'center'})}}
