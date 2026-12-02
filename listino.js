@@ -37,9 +37,9 @@ function campo(cv, o) {
 
 function listinoSfondo(box) {
   var ls = box.querySelector('.ls'), cmp = box.querySelector('canvas.cmp'), tel = innerWidth < 861, NF = tel ? 1500 : 2800;
-  var C = campo(cmp, { n: NF, liberi: tel ? 380 : 760, col: 'rgba(125,132,102,.42)', r: tel ? 1.6 : 1.6 });
+  var C = campo(cmp, { n: NF, liberi: tel ? 380 : 760, col: 'rgba(125,132,102,.26)', r: tel ? 1.15 : 1.2 });
   /* l'icona sta al centro della parte di sezione che stai guardando, grande */
-  function dove(w, h) { var l = Math.min(w * (w < 861 ? .92 : .58), innerHeight * (w < 861 ? .62 : .8)), top = cmp.getBoundingClientRect().top, cy = Math.min(h - l / 2, Math.max(l / 2, innerHeight / 2 - top)); return { x: (w - l) / 2, y: cy - l / 2, s: l } }
+  function dove(w, h) { var l = Math.min(w * (w < 861 ? .92 : .58), h * (w < 861 ? .62 : .8)); return { x: (w - l) / 2, y: (h - l) / 2, s: l } }
   var aperto = null;
   function mostra(t) { forme(NF).then(function () { C.forma(FORME[t[2] + NF], dove) }) }
   function riposo() { if (aperto) mostra(aperto); else C.forma(null) }
